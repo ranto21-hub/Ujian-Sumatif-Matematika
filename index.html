@@ -1,0 +1,1372 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ujian Sumatif Matematika - SMKS Putra Bahari</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      background-attachment: fixed;
+      min-height: 100%;
+      width: 100%;
+      animation: gradientShift 10s ease infinite;
+    }
+    
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3), 0 0 20px rgba(102, 126, 234, 0.4);
+      text-align: center;
+      margin-bottom: 30px;
+      border: 3px solid rgba(255, 255, 255, 0.8);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      animation: shine 3s infinite;
+    }
+    
+    @keyframes shine {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+    
+    .header h1 {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0 0 10px 0;
+      font-size: 32px;
+      font-weight: 800;
+      position: relative;
+      z-index: 1;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .header h2 {
+      color: #764ba2;
+      margin: 0 0 5px 0;
+      font-size: 24px;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .header p {
+      color: #666;
+      margin: 5px 0;
+      font-size: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .login-card, .exam-card {
+      background: linear-gradient(135deg, #ffffff 0%, #fef9ff 100%);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25), 0 0 30px rgba(240, 147, 251, 0.3);
+      margin-bottom: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .login-card:hover, .exam-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3), 0 0 40px rgba(240, 147, 251, 0.5);
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+    
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+    
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    
+    .btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      color: white;
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(102, 126, 234, 0.6);
+    }
+    
+    .btn-success {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 50%, #56ffa4 100%);
+      color: white;
+      margin-top: 10px;
+      box-shadow: 0 8px 20px rgba(56, 239, 125, 0.4);
+    }
+    
+    .btn-success:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(56, 239, 125, 0.6);
+    }
+    
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .material-section {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+    
+    .material-section h3 {
+      color: #667eea;
+      margin-top: 0;
+      font-size: 20px;
+    }
+    
+    .material-section p {
+      color: #555;
+      line-height: 1.6;
+      margin: 10px 0;
+      font-size: 15px;
+    }
+    
+    .question-card {
+      background: linear-gradient(135deg, #f0f4ff 0%, #fff0fb 100%);
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      border-left: 5px solid #667eea;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+    }
+    
+    .question-card:hover {
+      transform: translateX(5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    
+    .question-text {
+      color: #333;
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+    
+    .option {
+      background: linear-gradient(135deg, #ffffff 0%, #fefeff 100%);
+      padding: 14px 18px;
+      margin: 10px 0;
+      border-radius: 12px;
+      cursor: pointer;
+      border: 2px solid #e0e0e0;
+      transition: all 0.3s;
+      font-size: 16px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+    
+    .option:hover {
+      border-color: #667eea;
+      background: linear-gradient(135deg, #f0f4ff 0%, #fff0fb 100%);
+      transform: translateX(8px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    .option.selected {
+      border-color: #667eea;
+      background: linear-gradient(135deg, #e8edff 0%, #ffe8fb 100%);
+      border-width: 3px;
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      font-weight: 600;
+    }
+    
+    .option.correct {
+      border-color: #38ef7d;
+      background: linear-gradient(135deg, #d4fce3 0%, #e8fff5 100%);
+      border-width: 3px;
+      box-shadow: 0 5px 15px rgba(56, 239, 125, 0.4);
+    }
+    
+    .option.incorrect {
+      border-color: #ff6b6b;
+      background: linear-gradient(135deg, #ffe0e0 0%, #fff0f0 100%);
+      border-width: 3px;
+      box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+    }
+    
+    .timer {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: white;
+      padding: 15px 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      font-size: 20px;
+      font-weight: 700;
+      color: #667eea;
+      z-index: 1000;
+    }
+    
+    .result-card {
+      text-align: center;
+      padding: 40px;
+    }
+    
+    .score-display {
+      font-size: 72px;
+      font-weight: 700;
+      color: #667eea;
+      margin: 20px 0;
+    }
+    
+    .status-passed {
+      color: #38ef7d;
+      font-size: 32px;
+      font-weight: 700;
+      margin: 20px 0;
+    }
+    
+    .status-failed {
+      color: #ff6b6b;
+      font-size: 32px;
+      font-weight: 700;
+      margin: 20px 0;
+    }
+    
+    .admin-panel {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+    
+    .student-list {
+      max-height: 500px;
+      overflow-y: auto;
+    }
+    
+    .student-item {
+      background: linear-gradient(135deg, #f8f9fa 0%, #fff0fb 100%);
+      padding: 18px;
+      margin: 12px 0;
+      border-radius: 12px;
+      border-left: 5px solid #667eea;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+    }
+    
+    .student-item:hover {
+      transform: translateX(5px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+    
+    .student-item.passed {
+      border-left-color: #38ef7d;
+      background: linear-gradient(135deg, #e8fff5 0%, #f0fff9 100%);
+    }
+    
+    .student-item.failed {
+      border-left-color: #ff6b6b;
+      background: linear-gradient(135deg, #ffe8e8 0%, #fff0f0 100%);
+    }
+    
+    .student-item.active {
+      border-left-color: #ffd93d;
+      background: linear-gradient(135deg, #fffbea 0%, #fffef0 100%);
+      animation: activeGlow 2s infinite;
+    }
+    
+    @keyframes activeGlow {
+      0%, 100% { box-shadow: 0 4px 12px rgba(255, 217, 61, 0.3); }
+      50% { box-shadow: 0 6px 20px rgba(255, 217, 61, 0.6); }
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 20px;
+      color: #667eea;
+      font-size: 18px;
+    }
+    
+    .star-icon {
+      font-size: 24px;
+      margin-right: 8px;
+    }
+    
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e0e0e0;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 20px 0;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      transition: width 0.3s;
+    }
+    
+    .attempt-badge {
+      display: inline-block;
+      padding: 8px 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      color: white;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 10px 5px;
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: white;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      z-index: 2000;
+      animation: slideIn 0.3s ease;
+    }
+    
+    @keyframes slideIn {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div id="timer" class="timer hidden"></div>
+  <div class="container">
+   <div class="header">
+    <h1 id="examTitle">UJIAN SUMATIF MATEMATIKA</h1>
+    <h2 id="schoolName">SMKS PUTRA BAHARI KOTA TERNATE</h2>
+    <p>Kelas X - Semua Jurusan</p>
+    <p id="footerText">Materi: Eksponen, Bentuk Akar, dan Barisan Aritmatika</p>
+   </div>
+   <div id="loginScreen" class="login-card">
+    <h2 style="color: #667eea; margin-top: 0;">Login Siswa</h2>
+    <form id="loginForm">
+     <div class="form-group"><label for="studentName">Nama Lengkap Siswa</label> <input type="text" id="studentName" required placeholder="Masukkan nama lengkap">
+     </div>
+     <div class="form-group"><label for="studentClass">Kelas/Jurusan</label> <select id="studentClass" required> <option value="">Pilih Kelas</option> <option value="X NAUTIKA">X NAUTIKA</option> <option value="X TEKNIK">X TEKNIK</option> <option value="X ANALIS">X ANALIS</option> <option value="X FARMASI">X FARMASI</option> <option value="X PERAWAT">X PERAWAT</option> </select>
+     </div>
+     <div class="form-group"><label for="studentPassword">Password</label> <input type="password" id="studentPassword" required placeholder="Masukkan password">
+     </div><button type="submit" class="btn btn-primary">Mulai Ujian</button>
+    </form>
+    <div style="margin-top: 30px; padding-top: 30px; border-top: 2px solid #e0e0e0;">
+     <h3 style="color: #764ba2;">Login Guru</h3>
+     <form id="teacherLoginForm">
+      <div class="form-group"><label for="teacherPassword">Password Guru</label> <input type="password" id="teacherPassword" required placeholder="Masukkan password guru">
+      </div><button type="submit" class="btn btn-success">Login Sebagai Guru</button>
+     </form>
+    </div>
+    <div class="material-section">
+     <h3>📚 Ringkasan Materi</h3>
+     <h4 style="color: #764ba2; margin-top: 15px;">1. Sifat Eksponen</h4>
+     <p>• a^m × a^n = a^(m+n)</p>
+     <p>• a^m ÷ a^n = a^(m-n)</p>
+     <p>• (a^m)^n = a^(m×n)</p>
+     <p>• a^0 = 1 (a ≠ 0)</p>
+     <p>• a^(-n) = 1/a^n</p>
+     <h4 style="color: #764ba2; margin-top: 15px;">2. Bentuk Akar</h4>
+     <p>• √(a×b) = √a × √b</p>
+     <p>• √(a/b) = √a / √b</p>
+     <p>• Merasionalkan: 1/√a = √a/a</p>
+     <p>• Merasionalkan: 1/(√a + √b) = (√a - √b)/(a - b)</p>
+     <h4 style="color: #764ba2; margin-top: 15px;">3. Barisan Aritmatika</h4>
+     <p>• Rumus suku ke-n: Un = a + (n-1)b</p>
+     <p>• Beda (b) = Un - Un-1</p>
+     <p>• Jumlah n suku: Sn = n/2(2a + (n-1)b)</p>
+     <p>• a = suku pertama, b = beda, n = banyak suku</p>
+    </div>
+   </div>
+   <div id="examScreen" class="exam-card hidden">
+    <div style="margin-bottom: 20px;">
+     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+      <div><strong>Siswa:</strong> <span id="currentStudent"></span><br><strong>Kelas:</strong> <span id="currentClass"></span>
+      </div>
+      <div class="attempt-badge">
+       Percobaan ke-<span id="attemptNumber">1</span>
+      </div>
+     </div>
+     <div class="progress-bar">
+      <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+     </div>
+     <div style="text-align: center; color: #666; font-size: 14px;">
+      Soal <span id="currentQuestion">0</span> dari 20
+     </div>
+    </div>
+    <div id="questionsContainer"></div><button id="submitBtn" class="btn btn-primary">Selesai &amp; Submit Jawaban</button>
+   </div>
+   <div id="resultScreen" class="exam-card hidden">
+    <div class="result-card">
+     <div id="resultStatus"></div>
+     <div class="score-display" id="finalScore">
+      0
+     </div>
+     <p style="font-size: 20px; color: #666;">dari 100</p>
+     <div id="attemptInfo" style="margin: 20px 0;"></div>
+     <div id="reviewSection" class="hidden">
+      <h3 style="color: #667eea;">Review Jawaban</h3>
+      <div id="reviewContainer"></div>
+     </div><button id="retryBtn" class="btn btn-primary hidden">Coba Lagi</button> <button id="finishBtn" class="btn btn-success hidden">Selesai</button>
+    </div>
+   </div>
+   <div id="adminScreen" class="admin-panel hidden">
+    <h2 style="color: #667eea; margin-top: 0;">🎓 Panel Monitoring Guru</h2>
+    <div style="margin-bottom: 20px;"><button id="downloadExcel" class="btn btn-success">📥 Download Data Excel</button> <button id="logoutAdmin" class="btn btn-primary" style="margin-top: 10px;">🚪 Logout</button>
+    </div>
+    <div style="background: linear-gradient(135deg, #f0f4ff 0%, #fff0fb 100%); padding: 20px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; text-align: center;">
+      <div style="background: white; padding: 15px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+       <div style="font-size: 28px; font-weight: 700; color: #667eea;">
+        <span id="totalStudents">0</span>
+       </div>
+       <div style="color: #666; font-size: 14px;">
+        Total Siswa
+       </div>
+      </div>
+      <div style="background: white; padding: 15px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+       <div style="font-size: 28px; font-weight: 700; color: #ffd93d;">
+        <span id="activeStudents">0</span>
+       </div>
+       <div style="color: #666; font-size: 14px;">
+        🔄 Sedang Ujian
+       </div>
+      </div>
+      <div style="background: white; padding: 15px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+       <div style="font-size: 28px; font-weight: 700; color: #38ef7d;">
+        <span id="passedStudents">0</span>
+       </div>
+       <div style="color: #666; font-size: 14px;">
+        ✅ Tuntas
+       </div>
+      </div>
+      <div style="background: white; padding: 15px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+       <div style="font-size: 28px; font-weight: 700; color: #ff6b6b;">
+        <span id="failedStudents">0</span>
+       </div>
+       <div style="color: #666; font-size: 14px;">
+        ❌ Belum Tuntas
+       </div>
+      </div>
+     </div>
+    </div>
+    <div style="margin-bottom: 20px;">
+     <h3 style="color: #764ba2; margin-bottom: 15px;">🔴 Siswa Sedang Mengerjakan</h3>
+     <div id="activeStudentsList" style="background: linear-gradient(135deg, #fffbea 0%, #fffef0 100%); padding: 15px; border-radius: 12px; min-height: 60px; border: 2px solid #ffd93d;">
+      <div style="color: #999; text-align: center; padding: 20px;">
+       Tidak ada siswa yang sedang mengerjakan
+      </div>
+     </div>
+    </div>
+    <h3 style="color: #764ba2; margin-bottom: 15px;">📊 Riwayat Hasil Ujian</h3>
+    <div class="student-list" id="studentList"></div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      school_name: "SMKS PUTRA BAHARI KOTA TERNATE",
+      exam_title: "UJIAN SUMATIF MATEMATIKA",
+      footer_text: "Materi: Eksponen, Bentuk Akar, dan Barisan Aritmatika",
+      primary_color: "#667eea",
+      secondary_color: "#764ba2",
+      success_color: "#38ef7d",
+      text_color: "#333333",
+      background_color: "#f8f9fa"
+    };
+
+    const questions = [
+      // Eksponen - Mudah (1-2)
+      {
+        id: 1,
+        category: "Eksponen",
+        difficulty: "Mudah",
+        question: "Hasil dari 2³ × 2² adalah...",
+        options: ["2⁵", "2⁶", "4⁵", "4⁶", "2¹"],
+        correct: 0
+      },
+      {
+        id: 2,
+        category: "Eksponen",
+        difficulty: "Mudah",
+        question: "Nilai dari 5⁰ adalah...",
+        options: ["0", "1", "5", "-1", "Tidak terdefinisi"],
+        correct: 1
+      },
+      // Eksponen - Sedang (3-4)
+      {
+        id: 3,
+        category: "Eksponen",
+        difficulty: "Sedang",
+        question: "Hasil dari (3²)³ adalah...",
+        options: ["3⁵", "3⁶", "9³", "6⁶", "3⁸"],
+        correct: 1
+      },
+      {
+        id: 4,
+        category: "Eksponen",
+        difficulty: "Sedang",
+        question: "Hasil dari 2⁻³ adalah...",
+        options: ["1/6", "1/8", "-8", "-6", "1/9"],
+        correct: 1
+      },
+      // Eksponen - Sukar (5)
+      {
+        id: 5,
+        category: "Eksponen",
+        difficulty: "Sukar",
+        question: "Jika 2^x = 32, maka nilai x adalah...",
+        options: ["3", "4", "5", "6", "7"],
+        correct: 2
+      },
+      // Bentuk Akar - Mudah (6-8)
+      {
+        id: 6,
+        category: "Bentuk Akar",
+        difficulty: "Mudah",
+        question: "Hasil dari √16 adalah...",
+        options: ["2", "3", "4", "8", "16"],
+        correct: 2
+      },
+      {
+        id: 7,
+        category: "Bentuk Akar",
+        difficulty: "Mudah",
+        question: "Hasil dari √25 + √9 adalah...",
+        options: ["8", "7", "6", "9", "10"],
+        correct: 0
+      },
+      {
+        id: 8,
+        category: "Bentuk Akar",
+        difficulty: "Mudah",
+        question: "Bentuk sederhana dari √50 adalah...",
+        options: ["5√2", "2√5", "10√5", "25√2", "5√10"],
+        correct: 0
+      },
+      // Bentuk Akar - Sedang (9-10)
+      {
+        id: 9,
+        category: "Bentuk Akar",
+        difficulty: "Sedang",
+        question: "Hasil dari √8 × √2 adalah...",
+        options: ["2", "4", "8", "16", "√16"],
+        correct: 1
+      },
+      {
+        id: 10,
+        category: "Bentuk Akar",
+        difficulty: "Sedang",
+        question: "Bentuk rasional dari 6/√3 adalah...",
+        options: ["2√3", "3√2", "√3", "6√3", "√6"],
+        correct: 0
+      },
+      // Bentuk Akar - Sukar (11-12)
+      {
+        id: 11,
+        category: "Bentuk Akar",
+        difficulty: "Sukar",
+        question: "Bentuk rasional dari 1/(2+√3) adalah...",
+        options: ["2-√3", "2+√3", "-2+√3", "√3-2", "3-√2"],
+        correct: 0
+      },
+      {
+        id: 12,
+        category: "Bentuk Akar",
+        difficulty: "Sukar",
+        question: "Hasil dari (√5 + √2)(√5 - √2) adalah...",
+        options: ["1", "2", "3", "5", "7"],
+        correct: 2
+      },
+      // Barisan Aritmatika - Mudah (13-15)
+      {
+        id: 13,
+        category: "Barisan",
+        difficulty: "Mudah",
+        question: "Suku pertama suatu barisan aritmatika adalah 5 dan beda 3. Suku ke-4 adalah...",
+        options: ["11", "12", "13", "14", "15"],
+        correct: 3
+      },
+      {
+        id: 14,
+        category: "Barisan",
+        difficulty: "Mudah",
+        question: "Diketahui barisan: 2, 5, 8, 11, ... Beda barisan tersebut adalah...",
+        options: ["2", "3", "4", "5", "6"],
+        correct: 1
+      },
+      {
+        id: 15,
+        category: "Barisan",
+        difficulty: "Mudah",
+        question: "Suku ke-5 dari barisan 3, 7, 11, 15, ... adalah...",
+        options: ["17", "18", "19", "20", "21"],
+        correct: 2
+      },
+      // Barisan Aritmatika - Sedang (16-18)
+      {
+        id: 16,
+        category: "Barisan",
+        difficulty: "Sedang",
+        question: "Rumus suku ke-n dari barisan 4, 7, 10, 13, ... adalah...",
+        options: ["Un = 3n + 1", "Un = 3n - 1", "Un = 4n + 3", "Un = n + 3", "Un = 4n - 1"],
+        correct: 0
+      },
+      {
+        id: 17,
+        category: "Barisan",
+        difficulty: "Sedang",
+        question: "Jumlah 5 suku pertama dari barisan 2, 5, 8, 11, ... adalah...",
+        options: ["35", "40", "45", "50", "55"],
+        correct: 1
+      },
+      {
+        id: 18,
+        category: "Barisan",
+        difficulty: "Sedang",
+        question: "Suku tengah dari barisan 5, 8, 11, 14, ..., 35 adalah...",
+        options: ["17", "18", "20", "23", "26"],
+        correct: 2
+      },
+      // Barisan Aritmatika - Sukar (19-20)
+      {
+        id: 19,
+        category: "Barisan",
+        difficulty: "Sukar",
+        question: "Diketahui suku ke-3 = 10 dan suku ke-7 = 22 dari barisan aritmatika. Suku pertama adalah...",
+        options: ["2", "3", "4", "5", "6"],
+        correct: 2
+      },
+      {
+        id: 20,
+        category: "Barisan",
+        difficulty: "Sukar",
+        question: "Jumlah semua bilangan asli antara 1 dan 100 yang habis dibagi 5 adalah...",
+        options: ["950", "1000", "1050", "1100", "1150"],
+        correct: 2
+      }
+    ];
+
+    let currentUser = null;
+    let userAnswers = [];
+    let timerInterval = null;
+    let timeLeft = 90 * 60;
+    let isFullscreen = false;
+    let currentAttempt = 1;
+    let allResults = [];
+    let activeStudents = new Map();
+
+    async function onConfigChange(config) {
+      const title = config.exam_title || defaultConfig.exam_title;
+      const school = config.school_name || defaultConfig.school_name;
+      const footer = config.footer_text || defaultConfig.footer_text;
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+      
+      document.getElementById('examTitle').textContent = title;
+      document.getElementById('schoolName').textContent = school;
+      document.getElementById('footerText').textContent = footer;
+      
+      const style = document.createElement('style');
+      style.textContent = `
+        .header h1 { color: ${primaryColor} !important; }
+        .header h2 { color: ${secondaryColor} !important; }
+      `;
+      document.head.appendChild(style);
+    }
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange,
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              config.secondary_color = value;
+              window.elementSdk.setConfig({ secondary_color: value });
+            }
+          },
+          {
+            get: () => config.success_color || defaultConfig.success_color,
+            set: (value) => {
+              config.success_color = value;
+              window.elementSdk.setConfig({ success_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ["school_name", config.school_name || defaultConfig.school_name],
+        ["exam_title", config.exam_title || defaultConfig.exam_title],
+        ["footer_text", config.footer_text || defaultConfig.footer_text]
+      ])
+    });
+
+    const dataHandler = {
+      onDataChanged(data) {
+        allResults = data;
+        updateAdminPanel();
+      }
+    };
+
+    window.dataSdk.init(dataHandler);
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('studentName').value.trim();
+      const studentClass = document.getElementById('studentClass').value;
+      const password = document.getElementById('studentPassword').value;
+      
+      if (password !== 'MAT10') {
+        showToast('Password salah!', '#ff6b6b');
+        return;
+      }
+      
+      if (!name || !studentClass) {
+        showToast('Mohon lengkapi semua data!', '#ff6b6b');
+        return;
+      }
+      
+      const previousAttempts = allResults.filter(r => 
+        r.student_name === name && r.class === studentClass
+      );
+      
+      const passedAttempt = previousAttempts.find(r => r.is_passed);
+      if (passedAttempt) {
+        showToast('Anda sudah dinyatakan tuntas!', '#38ef7d');
+        return;
+      }
+      
+      currentAttempt = previousAttempts.length + 1;
+      
+      if (currentAttempt > 3) {
+        showToast('Anda telah mencapai batas maksimal 3 percobaan!', '#ff6b6b');
+        return;
+      }
+      
+      currentUser = { name, class: studentClass };
+      userAnswers = new Array(questions.length).fill(null);
+      
+      const studentId = `${name}_${studentClass}`;
+      activeStudents.set(studentId, {
+        name: name,
+        class: studentClass,
+        startTime: new Date().toISOString(),
+        status: 'active',
+        answered: 0
+      });
+      
+      startExam();
+    });
+
+    document.getElementById('teacherLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const password = document.getElementById('teacherPassword').value;
+      
+      if (password !== 'RF1409') {
+        showToast('Password guru salah!', '#ff6b6b');
+        return;
+      }
+      
+      showAdminPanel();
+    });
+
+    function startExam() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('examScreen').classList.remove('hidden');
+      document.getElementById('timer').classList.remove('hidden');
+      
+      document.getElementById('currentStudent').textContent = currentUser.name;
+      document.getElementById('currentClass').textContent = currentUser.class;
+      document.getElementById('attemptNumber').textContent = currentAttempt;
+      
+      renderQuestions();
+      startTimer();
+      
+      try {
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen();
+          isFullscreen = true;
+        }
+      } catch (err) {
+        console.error('Fullscreen error:', err);
+      }
+      
+      document.addEventListener('keydown', preventScreenshot);
+      document.addEventListener('visibilitychange', handleVisibilityChange);
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      
+      questions.forEach((q, index) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.innerHTML = `
+          <div class="question-text">
+            ${index + 1}. ${q.question}
+            <span style="font-size: 12px; color: #666; font-weight: normal; margin-left: 10px;">
+              (${q.difficulty} - ${q.category})
+            </span>
+          </div>
+          ${q.options.map((opt, i) => `
+            <div class="option" data-question="${index}" data-option="${i}">
+              ${String.fromCharCode(65 + i)}. ${opt}
+            </div>
+          `).join('')}
+        `;
+        container.appendChild(card);
+      });
+      
+      document.querySelectorAll('.option').forEach(opt => {
+        opt.addEventListener('click', () => {
+          const qIndex = parseInt(opt.dataset.question);
+          const oIndex = parseInt(opt.dataset.option);
+          
+          document.querySelectorAll(`[data-question="${qIndex}"]`).forEach(o => {
+            o.classList.remove('selected');
+          });
+          
+          opt.classList.add('selected');
+          userAnswers[qIndex] = oIndex;
+          
+          updateProgress();
+        });
+      });
+    }
+
+    function updateProgress() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const progress = (answered / questions.length) * 100;
+      document.getElementById('progressFill').style.width = `${progress}%`;
+      document.getElementById('currentQuestion').textContent = answered;
+      
+      if (currentUser) {
+        const studentId = `${currentUser.name}_${currentUser.class}`;
+        if (activeStudents.has(studentId)) {
+          const student = activeStudents.get(studentId);
+          student.answered = answered;
+          activeStudents.set(studentId, student);
+        }
+      }
+    }
+
+    function startTimer() {
+      timeLeft = 90 * 60;
+      updateTimerDisplay();
+      
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        
+        if (timeLeft <= 0) {
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      document.getElementById('timer').textContent = 
+        `⏱️ ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      const unanswered = userAnswers.filter(a => a === null).length;
+      if (unanswered > 0) {
+        const confirmDiv = document.createElement('div');
+        confirmDiv.className = 'toast';
+        confirmDiv.innerHTML = `
+          <p style="margin: 0 0 10px 0; color: #333;">
+            Ada ${unanswered} soal yang belum dijawab. Tetap submit?
+          </p>
+          <button id="confirmYes" class="btn btn-primary" style="width: 48%; display: inline-block; margin-right: 4%;">Ya</button>
+          <button id="confirmNo" class="btn btn-success" style="width: 48%; display: inline-block;">Tidak</button>
+        `;
+        document.body.appendChild(confirmDiv);
+        
+        document.getElementById('confirmYes').addEventListener('click', () => {
+          document.body.removeChild(confirmDiv);
+          submitExam();
+        });
+        
+        document.getElementById('confirmNo').addEventListener('click', () => {
+          document.body.removeChild(confirmDiv);
+        });
+      } else {
+        submitExam();
+      }
+    });
+
+    async function submitExam() {
+      clearInterval(timerInterval);
+      
+      const timeTaken = (90 * 60) - timeLeft;
+      
+      let correctCount = 0;
+      questions.forEach((q, i) => {
+        if (userAnswers[i] === q.correct) {
+          correctCount++;
+        }
+      });
+      
+      const score = (correctCount / questions.length) * 100;
+      const isPassed = score >= 75;
+      
+      const studentId = `${currentUser.name}_${currentUser.class}`;
+      if (activeStudents.has(studentId)) {
+        const student = activeStudents.get(studentId);
+        student.status = 'completed';
+        student.score = Math.round(score);
+        student.isPassed = isPassed;
+        activeStudents.set(studentId, student);
+      }
+      
+      if (allResults.length < 100) {
+        const result = await window.dataSdk.create({
+          student_name: currentUser.name,
+          class: currentUser.class,
+          score: Math.round(score),
+          attempt: currentAttempt,
+          answers: JSON.stringify(userAnswers),
+          completed_at: new Date().toISOString(),
+          time_taken: timeTaken,
+          is_passed: isPassed
+        });
+        
+        if (!result.isOk) {
+          showToast('Gagal menyimpan hasil. Silakan coba lagi.', '#ff6b6b');
+          return;
+        }
+      }
+      
+      showResults(score, isPassed, correctCount);
+    }
+
+    function showResults(score, isPassed, correctCount) {
+      document.getElementById('examScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+      document.getElementById('timer').classList.add('hidden');
+      
+      document.getElementById('finalScore').textContent = Math.round(score);
+      
+      const statusDiv = document.getElementById('resultStatus');
+      if (isPassed) {
+        statusDiv.className = 'status-passed';
+        statusDiv.innerHTML = '⭐ SELAMAT! ANDA DINYATAKAN TUNTAS! ⭐';
+      } else {
+        statusDiv.className = 'status-failed';
+        statusDiv.textContent = 'Belum Tuntas. Silakan Coba Lagi.';
+      }
+      
+      const attemptInfo = document.getElementById('attemptInfo');
+      attemptInfo.innerHTML = `
+        <p style="font-size: 18px; color: #666;">
+          <strong>Percobaan ke-${currentAttempt}</strong><br>
+          Jawaban Benar: ${correctCount} dari ${questions.length} soal
+        </p>
+      `;
+      
+      if (isPassed) {
+        showReview();
+        document.getElementById('retryBtn').classList.add('hidden');
+        document.getElementById('finishBtn').classList.remove('hidden');
+      } else {
+        document.getElementById('reviewSection').classList.add('hidden');
+        if (currentAttempt < 3) {
+          document.getElementById('retryBtn').classList.remove('hidden');
+        } else {
+          attemptInfo.innerHTML += '<p style="color: #ff6b6b; font-weight: 600;">Batas maksimal percobaan telah tercapai.</p>';
+          document.getElementById('retryBtn').classList.add('hidden');
+        }
+        document.getElementById('finishBtn').classList.remove('hidden');
+      }
+      
+      document.removeEventListener('keydown', preventScreenshot);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      
+      if (isFullscreen) {
+        try {
+          if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        } catch (err) {
+          console.error('Exit fullscreen error:', err);
+        }
+      }
+    }
+
+    function showReview() {
+      document.getElementById('reviewSection').classList.remove('hidden');
+      const container = document.getElementById('reviewContainer');
+      container.innerHTML = '';
+      
+      questions.forEach((q, index) => {
+        const isCorrect = userAnswers[index] === q.correct;
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.style.borderLeftColor = isCorrect ? '#38ef7d' : '#ff6b6b';
+        
+        card.innerHTML = `
+          <div class="question-text">
+            ${isCorrect ? '<span class="star-icon">⭐</span>' : '❌'} 
+            ${index + 1}. ${q.question}
+          </div>
+          ${q.options.map((opt, i) => {
+            let className = 'option';
+            if (i === q.correct) className += ' correct';
+            else if (i === userAnswers[index] && !isCorrect) className += ' incorrect';
+            
+            return `<div class="${className}">
+              ${i === q.correct ? '⭐ ' : ''}${String.fromCharCode(65 + i)}. ${opt}
+              ${i === q.correct ? ' (Jawaban Benar)' : ''}
+            </div>`;
+          }).join('')}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById('retryBtn').addEventListener('click', () => {
+      currentAttempt++;
+      userAnswers = new Array(questions.length).fill(null);
+      
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('examScreen').classList.remove('hidden');
+      document.getElementById('timer').classList.remove('hidden');
+      
+      document.getElementById('attemptNumber').textContent = currentAttempt;
+      
+      renderQuestions();
+      startTimer();
+      
+      try {
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen();
+          isFullscreen = true;
+        }
+      } catch (err) {
+        console.error('Fullscreen error:', err);
+      }
+      
+      document.addEventListener('keydown', preventScreenshot);
+      document.addEventListener('visibilitychange', handleVisibilityChange);
+    });
+
+    document.getElementById('finishBtn').addEventListener('click', () => {
+      location.reload();
+    });
+
+    let adminRefreshInterval = null;
+    
+    function showAdminPanel() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('adminScreen').classList.remove('hidden');
+      updateAdminPanel();
+      
+      if (adminRefreshInterval) {
+        clearInterval(adminRefreshInterval);
+      }
+      adminRefreshInterval = setInterval(() => {
+        updateAdminPanel();
+      }, 2000);
+    }
+
+    function updateAdminPanel() {
+      const total = allResults.length;
+      const passed = allResults.filter(r => r.is_passed).length;
+      const failed = total - passed;
+      const active = Array.from(activeStudents.values()).filter(s => s.status === 'active').length;
+      
+      document.getElementById('totalStudents').textContent = total;
+      document.getElementById('activeStudents').textContent = active;
+      document.getElementById('passedStudents').textContent = passed;
+      document.getElementById('failedStudents').textContent = failed;
+      
+      const activeListDiv = document.getElementById('activeStudentsList');
+      activeListDiv.innerHTML = '';
+      
+      const activeList = Array.from(activeStudents.values()).filter(s => s.status === 'active');
+      
+      if (activeList.length === 0) {
+        activeListDiv.innerHTML = '<div style="color: #999; text-align: center; padding: 20px;">Tidak ada siswa yang sedang mengerjakan</div>';
+      } else {
+        activeList.forEach(student => {
+          const div = document.createElement('div');
+          div.className = 'student-item active';
+          div.style.marginBottom = '10px';
+          
+          const startTime = new Date(student.startTime);
+          const elapsed = Math.floor((Date.now() - startTime.getTime()) / 1000);
+          const elapsedMin = Math.floor(elapsed / 60);
+          const elapsedSec = elapsed % 60;
+          
+          div.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <strong style="font-size: 16px;">🔄 ${student.name}</strong>
+                <span style="margin-left: 10px; color: #666;">${student.class}</span>
+                <br>
+                <small style="color: #888;">
+                  Waktu berjalan: ${elapsedMin}m ${elapsedSec}s | 
+                  Terjawab: ${student.answered}/20 soal
+                </small>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 20px; font-weight: 700; color: #ffd93d;">
+                  ${Math.round((student.answered / 20) * 100)}%
+                </div>
+                <small style="color: #666;">Progress</small>
+              </div>
+            </div>
+          `;
+          activeListDiv.appendChild(div);
+        });
+      }
+      
+      const listDiv = document.getElementById('studentList');
+      listDiv.innerHTML = '';
+      
+      const sortedResults = [...allResults].sort((a, b) => 
+        new Date(b.completed_at) - new Date(a.completed_at)
+      );
+      
+      sortedResults.forEach(result => {
+        const div = document.createElement('div');
+        div.className = `student-item ${result.is_passed ? 'passed' : 'failed'}`;
+        
+        const date = new Date(result.completed_at);
+        const timeStr = date.toLocaleString('id-ID');
+        const minutes = Math.floor(result.time_taken / 60);
+        const seconds = result.time_taken % 60;
+        
+        div.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <strong style="font-size: 16px;">${result.student_name}</strong>
+              <span style="margin-left: 10px; color: #666;">${result.class}</span>
+              <br>
+              <small style="color: #888;">
+                Percobaan ke-${result.attempt} | 
+                ${timeStr} | 
+                Waktu: ${minutes}m ${seconds}s
+              </small>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 28px; font-weight: 700; color: ${result.is_passed ? '#38ef7d' : '#ff6b6b'};">
+                ${result.score}
+              </div>
+              <small style="color: #666;">${result.is_passed ? '✅ Tuntas' : '❌ Belum Tuntas'}</small>
+            </div>
+          </div>
+        `;
+        listDiv.appendChild(div);
+      });
+    }
+
+    document.getElementById('downloadExcel').addEventListener('click', () => {
+      let csv = 'Nama Siswa,Kelas,Nilai,Percobaan,Status,Waktu Selesai,Durasi (detik)\n';
+      
+      allResults.forEach(result => {
+        const status = result.is_passed ? 'Tuntas' : 'Belum Tuntas';
+        const row = [
+          result.student_name,
+          result.class,
+          result.score,
+          result.attempt,
+          status,
+          new Date(result.completed_at).toLocaleString('id-ID'),
+          result.time_taken
+        ].join(',');
+        csv += row + '\n';
+      });
+      
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      link.setAttribute('href', url);
+      link.setAttribute('download', `hasil_ujian_${new Date().getTime()}.csv`);
+      link.style.visibility = 'hidden';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      showToast('Data berhasil didownload!', '#38ef7d');
+    });
+
+    document.getElementById('logoutAdmin').addEventListener('click', () => {
+      if (adminRefreshInterval) {
+        clearInterval(adminRefreshInterval);
+      }
+      location.reload();
+    });
+
+    function preventScreenshot(e) {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'p')) {
+        e.preventDefault();
+        showToast('Screenshot tidak diperbolehkan!', '#ff6b6b');
+      }
+    }
+
+    function handleVisibilityChange() {
+      if (document.hidden) {
+        showToast('Jangan berpindah tab!', '#ff6b6b');
+      }
+    }
+
+    function showToast(message, color) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.style.background = color;
+      toast.style.color = 'white';
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        if (document.body.contains(toast)) {
+          document.body.removeChild(toast);
+        }
+      }, 3000);
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a8417b0241b58c3',t:'MTc2NDc3NTY5My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
